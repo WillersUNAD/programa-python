@@ -1,0 +1,33 @@
+# Nombre: Wilson Ferney Forero Martinez
+# Grupo:  213022_1085
+# Programa: Ingenieria de Telecomunicaciones
+# Código Fuente: autoría propia
+
+
+def calcular_cantidad_a_pedir(stock_actual: int, stock_minimo: int) -> int:
+    """Determina la cantidad exacta a reabastecer según el stock mínimo."""
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+
+def mostrar_reporte_reabastecimiento(inventario: list) -> None:
+    """Recorre el inventario y muestra el nombre y cantidad a pedir por artículo."""
+    print("Reporte de reabastecimiento:")
+    print("-" * 35)
+    for item in inventario:
+        _, nombre, stock_actual, stock_minimo = item
+        cantidad_pedir = calcular_cantidad_a_pedir(stock_actual, stock_minimo)
+        print(f"Artículo: {nombre} | Cantidad a pedir: {cantidad_pedir}")
+
+
+# Matriz de inventario (mínimo 5 artículos)
+inventario = [
+    ["A001", "Teclado mecánico", 4, 10],
+    ["A002", "Mouse inalámbrico", 15, 12],
+    ["A003", "Cable HDMI", 8, 8],
+    ["A004", "Monitor 24 pulgadas", 2, 6],
+    ["A005", "Memoria USB 64GB", 20, 10],
+]
+
+mostrar_reporte_reabastecimiento(inventario)
